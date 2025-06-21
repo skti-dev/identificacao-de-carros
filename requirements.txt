@@ -1,0 +1,9 @@
+kaggle
+kagglehub
+scipy
+torch
+torchvision
+pillow
+matplotlib
+streamlit
+icrawler
