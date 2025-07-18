@@ -33,7 +33,7 @@ uploaded_file = st.file_uploader('📸 Envie uma imagem do carro', type=['jpg', 
 
 if uploaded_file is not None:
   image = Image.open(uploaded_file).convert('RGB')
-  st.image(image, caption='Imagem enviada', use_container_width=True)
+  st.image(image, caption='Imagem enviada')
   
   with st.spinner('Identificando o modelo do carro..'):
     img_tensor = transform(image).unsqueeze(0) # [1, 3, 224, 224]
