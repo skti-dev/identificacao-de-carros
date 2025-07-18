@@ -8,7 +8,7 @@ O objetivo do projeto é construir um identificador visual de carros com base em
 
 ## 📸 Demonstração
 
-`<img width="779" height="908" alt="image" src="https://github.com/user-attachments/assets/5d505d0a-1bf0-4c90-804b-49e81c89a8af" />`
+![1752863120993](image/README/1752863120993.png)
 
 ## 🚀 Destaques Técnicos
 
