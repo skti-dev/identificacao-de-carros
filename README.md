@@ -1,104 +1,71 @@
-# 🚗 Identificador de Carros
+# Identificador de carros
 
-Sistema de **classificação automática de modelos de carros** a partir de imagens, usando aprendizado profundo. Uma **ResNet50** pré-treinada foi ajustada (fine-tuning) com **PyTorch** no Stanford Cars Dataset e é servida em uma interface **Streamlit**. O repositório também traz um **crawler** para coletar imagens de carros populares no Brasil e expandir o dataset.
+Classifica marca, modelo e ano de um carro a partir de uma foto, com uma ResNet50 servida em uma interface Streamlit.
 
-## 📸 Demonstração
+![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776ab?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-ResNet50-ee4c2c?logo=pytorch&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-interface-ff4b4b?logo=streamlit&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-![Interface do identificador de carros](image/README/1752863120993.png)
+![Foto de um sedã identificada como Hyundai Elantra Sedan 2007, com a confiança da previsão](docs/images/interface.png)
 
-## 🧠 Sobre o Projeto
+[Ver outros projetos no hub](https://skti-dev.github.io/portfolio-vue-3/)
 
-O objetivo é construir um identificador visual de carros com base em imagens reais. O modelo classifica marca, modelo e ano do veículo usando uma rede convolucional pré-treinada (ResNet50) adaptada para o problema. A base de treino é o [Stanford Cars Dataset](https://www.kaggle.com/datasets/eduardo4jesus/stanford-cars-dataset); o crawler (`crawler.py`) coleta imagens de carros populares no Brasil para ampliar a base.
+## Sobre
 
-## 🚀 Funcionalidades
+Experimento de visão computacional: ajuste fino de uma ResNet50 no Stanford Cars Dataset. Roda na sua máquina, sem conta nem chave de API; o modelo treinado vem no repositório por Git LFS.
 
-### 🌐 Interface via Streamlit (`app.py`)
+| Facilidade de uso | Status |
+|---|---|
+| Roda com uma chave | Experimento |
 
-- Upload de imagens `.jpg`, `.jpeg` ou `.png`;
-- Exibe a classe prevista pelo modelo (marca + modelo + ano);
-- Mostra a confiança da previsão (probabilidade softmax).
+## Funcionalidades
 
-### 🧠 Modelo (`model_training.py`)
+- Upload de fotos `.jpg`, `.jpeg` ou `.png`.
+- Mostra a classe prevista (marca, modelo, carroceria e ano) e a confiança.
+- Reconhece as 196 classes do Stanford Cars, listadas em [`car_classes.txt`](car_classes.txt).
+- Script de treino (`model_training.py`) e de geração da lista de classes.
+- Crawler para baixar imagens de carros populares no Brasil; elas ainda não entram no treino.
 
-- Modelo base: `resnet50` do **torchvision** com pesos do ImageNet (`ResNet50_Weights.DEFAULT`) e a camada final (`fc`) substituída para **196 classes**.
-- Imagens redimensionadas para 224×224 e normalizadas com a média/desvio padrão do ImageNet.
-- Treino com `CrossEntropyLoss`, otimizador Adam (`lr=1e-4`), batch de 32 e 10 épocas; a loss e a acurácia de treino de cada época são exibidas no terminal.
-- O modelo treinado é salvo em `modelo_carro_resnet50.pt` (versionado com **Git LFS**, ~96 MB).
-- A acurácia final não está registrada no repositório.
+A acurácia do modelo não está registrada no repositório.
 
-### 🚘 Classes suportadas
+## Como usar
 
-O modelo reconhece as **196 classes do Stanford Cars Dataset** (marca, modelo, carroceria e ano, por exemplo `Acura TL Sedan 2012`, `FIAT 500 Abarth 2012`, `Volkswagen Golf Hatchback 1991`). A lista completa está em [`car_classes.txt`](car_classes.txt), gerada a partir dos metadados do dataset por `generate_class_names.py`.
+### Rodar localmente
 
-### 🕷️ Crawler de carros brasileiros (`crawler.py`)
+Requisitos: [Python](https://www.python.org/) 3.10 ou mais novo, pip e [Git LFS](https://git-lfs.com/).
 
-- Usa o `GoogleImageCrawler` do `icrawler` para baixar imagens de frente, traseira e lateral de cada modelo/ano (45 imagens por padrão, mínimo de 200×200 px).
-- Salva em `dataset/brasileiros/<modelo> <ano>/`.
-- Já inclui chamadas (comentadas) para modelos como Onix, HB20, Corsa, Palio, Corolla, Civic, Fit e HR-V.
-
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia                                      | Descrição                                                    |
-| ----------------------------------------------- | ------------------------------------------------------------ |
-| [PyTorch](https://pytorch.org/)                 | Treinamento e ajuste fino do modelo ResNet50                 |
-| [Torchvision](https://pytorch.org/vision/)      | Acesso a modelos pré-treinados e transformações para imagens |
-| [Streamlit](https://streamlit.io/)              | Interface web interativa                                     |
-| [icrawler](https://github.com/hellock/icrawler) | Web scraping automatizado de imagens de carros brasileiros   |
-| [Kaggle API](https://github.com/Kaggle/kaggle-api) | Download do dataset via terminal                          |
-| [SciPy](https://scipy.org/)                     | Leitura das anotações `.mat` do Stanford Cars                |
-| [Pillow](https://python-pillow.org)             | Manipulação de imagens                                       |
-| [Matplotlib](https://matplotlib.org/)           | Visualização de amostras                                     |
-
-## 📋 Requisitos
-
-- Python 3.10 ou superior (exigido pelas versões atuais do PyTorch; `requirements.txt` não fixa versões)
-- pip
-- [Git LFS](https://git-lfs.com/) — necessário para baixar o arquivo do modelo (`modelo_carro_resnet50.pt`)
-- Para treinar: o Stanford Cars Dataset e, de preferência, uma GPU com CUDA (o script usa a CPU se não houver GPU)
-
-## ⚙️ Como Executar Localmente
-
-> ⚠️ **Instale o Git LFS antes de clonar.** Sem ele, `modelo_carro_resnet50.pt` vem apenas como um arquivo-ponteiro de texto e o app falha ao carregar o modelo.
+> **Instale o Git LFS antes de clonar.** Sem ele, `modelo_carro_resnet50.pt` vem só como um arquivo-ponteiro e o app falha ao carregar o modelo.
 
 ```bash
-# Habilite o Git LFS (uma vez por máquina)
-git lfs install
-
-# Clone o repositório
+git lfs install   # uma vez por máquina
 git clone https://github.com/skti-dev/identificacao-de-carros.git
 cd identificacao-de-carros
-
-# Se você clonou antes de instalar o Git LFS, baixe o modelo com:
-# git lfs pull
-
-# Crie e ative o ambiente virtual
 python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-.venv\Scripts\activate     # Windows
-
-# Instale as dependências
+source .venv/bin/activate   # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### ▶️ Rodar a aplicação
-
-```bash
 streamlit run app.py
 ```
 
-Acesse `http://localhost:8501`, envie a foto de um carro e veja o modelo identificado.
+Abra http://localhost:8501 e envie a foto de um carro. Se você clonou antes de instalar o Git LFS, rode `git lfs pull`.
 
-## 🏋️ Treinar o modelo (opcional)
+| Comando | O que faz |
+|---|---|
+| `streamlit run app.py` | Inicia a interface |
+| `python model_training.py` | Treina a ResNet50 e sobrescreve o modelo |
+| `python generate_class_names.py` | Gera `car_classes.txt` a partir dos metadados do dataset |
+| `python crawler.py` | Baixa imagens para `dataset/brasileiros/` |
 
-### 📦 Download do Dataset
+### Treinar o modelo (opcional)
+
+O treino usa GPU com CUDA se houver. Baixe o dataset (requer credenciais da API do Kaggle):
 
 ```bash
-# Baixe o dataset do Kaggle (requer credenciais da API do Kaggle)
 kaggle datasets download -d eduardo4jesus/stanford-cars-dataset
 unzip stanford-cars-dataset.zip -d dataset/stanford-cars/
 ```
 
-O `model_training.py` espera a seguinte estrutura:
+Estrutura esperada por `model_training.py`:
 
 ```
 dataset/stanford-cars/
@@ -107,49 +74,43 @@ dataset/stanford-cars/
 └── cars_train/cars_train/   # imagens de treino
 ```
 
-### 🧪 Treinar e gerar as classes
+## Configuração
 
-```bash
-# Treina a ResNet50 e sobrescreve modelo_carro_resnet50.pt
-python model_training.py
+Não há variáveis de ambiente no app nem nos scripts. Só o download do dataset pela CLI do Kaggle precisa de credenciais, em `~/.kaggle/kaggle.json` ou nas variáveis abaixo.
 
-# (Re)gera car_classes.txt a partir de cars_meta.mat
-python generate_class_names.py
+| Variável | Obrigatória | Para que serve |
+|---|---|---|
+| `KAGGLE_USERNAME` | Só para baixar o dataset | Usuário do Kaggle |
+| `KAGGLE_KEY` | Só para baixar o dataset | Chave da API do Kaggle |
+
+## Stack
+
+- [PyTorch](https://pytorch.org/) e torchvision
+- [Streamlit](https://streamlit.io/)
+- SciPy (anotações `.mat`), Pillow e Matplotlib
+- [icrawler](https://github.com/hellock/icrawler)
+
+## Estrutura
+
+```
+app.py                     # interface Streamlit
+model_training.py          # treino da ResNet50
+generate_class_names.py    # lista de classes
+car_classes.txt            # 196 classes
+crawler.py                 # coleta de imagens
+modelo_carro_resnet50.pt   # modelo treinado (Git LFS)
 ```
 
-### 🕷️ Rodar o crawler
+## Créditos e avisos
 
-```bash
-# Baixa imagens para dataset/brasileiros/ (edite as chamadas de download_images no final do arquivo)
-python crawler.py
-```
+- **Stanford Cars Dataset**: Jonathan Krause, Michael Stark, Jia Deng e Li Fei-Fei, *3D Object Representations for Fine-Grained Categorization*, 4th IEEE Workshop on 3D Representation and Recognition (3dRR-13), 2013. Espelho usado: [eduardo4jesus/stanford-cars-dataset](https://www.kaggle.com/datasets/eduardo4jesus/stanford-cars-dataset) no Kaggle.
+- **Imagens de carros brasileiros**: coletadas da busca de imagens do Google com `crawler.py`; os direitos são dos respectivos autores.
+- O dataset e as imagens coletadas têm termos de uso próprios (o Stanford Cars é disponibilizado para pesquisa não comercial). Consulte as fontes antes de reutilizar.
 
-## 🔐 Variáveis de Ambiente
+## Licença
 
-O app e os scripts do projeto não leem variáveis de ambiente. Apenas o download do dataset pela CLI do Kaggle precisa de credenciais, fornecidas pelo arquivo `~/.kaggle/kaggle.json` ou pelas variáveis abaixo:
+Código sob a licença MIT. Veja [`LICENSE`](LICENSE). O dataset e as imagens de terceiros não são cobertos por essa licença.
 
-| Variável          | Obrigatória                      | Descrição                       |
-| ----------------- | -------------------------------- | ------------------------------- |
-| `KAGGLE_USERNAME` | Só para baixar o dataset         | Seu usuário do Kaggle.          |
-| `KAGGLE_KEY`      | Só para baixar o dataset         | Chave da API do Kaggle.         |
+---
 
-## 💡 Próximos Passos
-
-- [ ] Incluir as imagens de carros brasileiros coletadas pelo crawler no treinamento
-- [ ] Implementar dashboard de métricas por classe
-- [ ] Treinamento incremental com imagens enviadas por usuários
-
-## 🙏 Créditos do Dataset
-
-- **Stanford Cars Dataset** — Jonathan Krause, Michael Stark, Jia Deng e Li Fei-Fei. *3D Object Representations for Fine-Grained Categorization*, 4th IEEE Workshop on 3D Representation and Recognition (3dRR-13), 2013. Espelho usado: [eduardo4jesus/stanford-cars-dataset](https://www.kaggle.com/datasets/eduardo4jesus/stanford-cars-dataset) no Kaggle.
-- **Imagens de carros brasileiros** — coletadas da busca de imagens do Google com o `crawler.py`; os direitos pertencem aos respectivos autores.
-
-> O dataset e as imagens coletadas **não** são cobertos pela licença deste repositório e possuem termos de uso próprios (o Stanford Cars é disponibilizado para fins de pesquisa não comercial). Consulte as fontes originais antes de reutilizá-los.
-
-## 📄 Licença
-
-O código deste projeto é distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 📬 Contato
-
-Criado por **Augusto Seabra** — [LinkedIn](https://linkedin.com/in/augusto-seabra-desenvolvedor)
+Feito por [Augusto Seabra](https://github.com/skti-dev) · parte do [hub de projetos](https://skti-dev.github.io/portfolio-vue-3/)
